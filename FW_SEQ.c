@@ -1,7 +1,8 @@
 /* Sequential Floyd-Warshall.
  *
- * Compile:  gcc -O2 -o fw_seq fw_seq.c
- * Run:      ./fw_seq [n=512] [density=0.3] [seed=42] [max_w=100] [--print]
+ * Compile:  gcc -fopenmp FW_SEQ.c -o fw_seq
+ * i use -fopenmp for getting the time 
+ * Run: (just numbs)     ./fw_seq [n=512] [density=0.3] [seed=42] [max_w=100] [--print]
  */
 #include <stdio.h>
 #include <stdlib.h>
