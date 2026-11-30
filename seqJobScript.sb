@@ -1,0 +1,25 @@
+#!/bin/bash
+#SBATCH --job-name="fw_seq"
+#SBATCH --output="output.%j.txt"
+#SBATCH --partition=compute
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --account=isu103
+#SBATCH --export=ALL
+#SBATCH -t 00:30:00
+#SBATCH --error=error.%j.txt
+
+echo "10"
+./fw_seq 10 0.3 42 100
+
+echo "20"
+./fw_seq 20 0.3 42 100
+
+echo "30"
+./fw_seq 30 0.3 42 100
+
+echo "40"
+./fw_seq 40 0.3 42 100
+
+echo "50"
+./fw_seq 50 0.3 42 100

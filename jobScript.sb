@@ -1,0 +1,45 @@
+#!/bin/bash
+#SBATCH --job-name="fw_mpi"
+#SBATCH --output="output.%j.txt"
+#SBATCH --partition=compute
+#SBATCH --nodes=1
+#SBATCH --ntasks=16
+#SBATCH --account=isu103
+#SBATCH --export=ALL
+#SBATCH -t 00:30:00
+#SBATCH --error=error.%j.txt
+
+echo "10"
+srun -n 1 ./fw_mpi 10 0.3 42 100
+srun -n 2 ./fw_mpi 10 0.3 42 100
+srun -n 4 ./fw_mpi 10 0.3 42 100
+srun -n 8 ./fw_mpi 10 0.3 42 100
+srun -n 16 ./fw_mpi 10 0.3 42 100
+
+echo "20"
+srun -n 1 ./fw_mpi 20 0.3 42 100
+srun -n 2 ./fw_mpi 20 0.3 42 100
+srun -n 4 ./fw_mpi 20 0.3 42 100
+srun -n 8 ./fw_mpi 20 0.3 42 100
+srun -n 16 ./fw_mpi 20 0.3 42 100
+
+echo "30"
+srun -n 1 ./fw_mpi 30 0.3 42 100
+srun -n 2 ./fw_mpi 30 0.3 42 100
+srun -n 4 ./fw_mpi 30 0.3 42 100
+srun -n 8 ./fw_mpi 30 0.3 42 100
+srun -n 16 ./fw_mpi 30 0.3 42 100
+
+echo "40"
+srun -n 1 ./fw_mpi 40 0.3 42 100
+srun -n 2 ./fw_mpi 40 0.3 42 100
+srun -n 4 ./fw_mpi 40 0.3 42 100
+srun -n 8 ./fw_mpi 40 0.3 42 100
+srun -n 16 ./fw_mpi 40 0.3 42 100
+
+echo "50"
+srun -n 1 ./fw_mpi 50 0.3 42 100
+srun -n 2 ./fw_mpi 50 0.3 42 100
+srun -n 4 ./fw_mpi 50 0.3 42 100
+srun -n 8 ./fw_mpi 50 0.3 42 100
+srun -n 16 ./fw_mpi 50 0.3 42 100
