@@ -1,0 +1,47 @@
+#!/bin/bash
+#SBATCH --job-name="fw_omp"
+#SBATCH --output="outputOmp.%j.txt"
+#SBATCH --partition=compute
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=24
+#SBATCH --mem=2G
+#SBATCH --account=isu103
+#SBATCH --export=ALL
+#SBATCH -t 00:30:00
+
+#Run the job
+echo "10"
+./fw_omp 1 10 0.3 42 100
+./fw_omp 2 10 0.3 42 100
+./fw_omp 4 10 0.3 42 100
+./fw_omp 8 10 0.3 42 100
+./fw_omp 16 10 0.3 42 100
+
+echo "20"
+./fw_omp 1 20 0.3 42 100
+./fw_omp 2 20 0.3 42 100
+./fw_omp 4 20 0.3 42 100
+./fw_omp 8 20 0.3 42 100
+./fw_omp 16 20 0.3 42 100
+
+echo "30"
+./fw_omp 1 30 0.3 42 100
+./fw_omp 2 30 0.3 42 100
+./fw_omp 4 30 0.3 42 100
+./fw_omp 8 30 0.3 42 100
+./fw_omp 16 30 0.3 42 100
+
+echo "40"
+./fw_omp 1 40 0.3 42 100
+./fw_omp 2 40 0.3 42 100
+./fw_omp 4 40 0.3 42 100
+./fw_omp 8 40 0.3 42 100
+./fw_omp 16 40 0.3 42 100
+
+echo "50"
+./fw_omp 1 50 0.3 42 100
+./fw_omp 2 50 0.3 42 100
+./fw_omp 4 50 0.3 42 100
+./fw_omp 8 50 0.3 42 100
+./fw_omp 16 50 0.3 42 100
