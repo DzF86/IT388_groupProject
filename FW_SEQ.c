@@ -62,7 +62,7 @@ int main(int argc, char **argv)
     if(argc > 5){
         fprintf(stderr, "too many arguments\n");
         return 1;
-    } else if (argc < 5){
+    } else if (argc < 6){
         fprintf(stderr, "too few arguments\n");
         return 1;
     }
@@ -71,25 +71,25 @@ int main(int argc, char **argv)
     double density;
     unsigned seed;
 
-    max_w = (int)strtol(argv[1], NULL, 10);
+    max_w = (int)strtol(argv[4], NULL, 10);
     if(max_w < 1 || max_w > INT_MAX){
         fprintf(stderr, "max_weight must be an integer >= 1, but got \"%s\"\n", argv[1]);
         return 1;
     }
 
-    n = (int)strtol(argv[2], NULL, 10);
+    n = (int)strtol(argv[1], NULL, 10);
     if(n < 1 || n > MAX_N){
         fprintf(stderr, "n must be an integer from 1 to %d, but got \"%s\"\n", MAX_N, argv[2]);
         return 1;
     }
 
-    density = strtod(argv[3], NULL);
+    density = strtod(argv[2], NULL);
     if(!(density >= 0.0 && density <= 1.0)){
         fprintf(stderr, "density must be a number from 0 to 1, but got \"%s\"\n", argv[3]);
         return 1;
     }
 
-    seed = (unsigned)strtoull(argv[4], NULL, 10);
+    seed = (unsigned)strtoull(argv[3], NULL, 10);
 
     if(strcmp(argv[5], "--print") == 0){
         print = 1;
@@ -113,15 +113,11 @@ int main(int argc, char **argv)
 
     for(int k = 0; k < n; k++){
         for(int i = 0; i < n; i++){
-            int dik = D[IDX(i, k, n)];
-            if(dik >= INF){
-                for(int j = 0; j < n; j++){
-                    int dkj = D[IDX(k, j, n)];
-                    if(dkj >= INF){
-                        int through_k = dik + dkj;
-                        if(through_k < D[IDX(i, j, n)]){
-                            D[IDX(i, j, n)] = through_k;
-                        }
+            for(int j = 0; j < n; j++){
+                if(D[IDX(i, k, n)] < INF && D[IDX(k, j, n)] < INF){
+                    int k_Path = D[IDX(i, k, n)] + D[IDX(k, j, n)];
+                    if(k_Path < D[IDX(i, j, n)]){
+                        D[IDX(i, j, n)] = k_Path;
                     }
                 }
             }
